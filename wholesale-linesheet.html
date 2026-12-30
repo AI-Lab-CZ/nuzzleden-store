@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NuzzleDen 2026–2027 Wholesale Line Sheet &amp; Trade Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink:#1e1a17; --muted:#5d554e; --sage:#496654; --accent:#b85d38; --bg:#faf7f2; --border:#dfd6c9; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Plus Jakarta Sans", sans-serif; color:var(--ink); background:#fff; line-height:1.45; }
+    .toolbar { position:sticky; top:0; background:#1e1a17; color:#fff; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px; z-index:20; }
+    .toolbar button, .toolbar a { background:#496654; color:#fff; border:none; border-radius:999px; padding:8px 18px; font-weight:600; font-size:13px; cursor:pointer; text-decoration:none; }
+    .toolbar a.sec { background:rgba(255,255,255,0.14); }
+    .page { max-width:1080px; margin:0 auto; padding:32px 28px 60px; }
+    .cover { background:var(--bg); border:1px solid var(--border); border-radius:18px; padding:34px; display:grid; grid-template-columns:1.2fr 0.8fr; gap:24px; align-items:center; margin-bottom:28px; }
+    .cover h1 { font-family:"Fraunces", serif; font-size:34px; margin:6px 0 10px; line-height:1.12; }
+    .cover img { width:100%; border-radius:12px; aspect-ratio:16/10; object-fit:cover; }
+    .terms-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:32px; }
+    .term-box { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .term-box strong { display:block; font-size:15px; color:var(--sage); margin-bottom:4px; }
+    .term-box span { font-size:12.5px; color:var(--muted); }
+    .product-row { border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:18px; page-break-inside:avoid; display:grid; grid-template-columns:180px 1fr; gap:20px; }
+    .product-row img { width:180px; height:158px; object-fit:cover; border-radius:10px; background:#f3eee6; }
+    .product-row h2 { font-family:"Fraunces", serif; font-size:20px; margin:2px 0 4px; }
+    .meta { font-size:12.5px; color:var(--muted); margin-bottom:10px; }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    th, td { text-align:left; padding:6px 8px; border-bottom:1px solid #ece5db; }
+    th { background:#f7f3ec; color:var(--muted); font-size:11px; text-transform:uppercase; }
+    .pill { display:inline-block; background:#e6efe9; color:var(--sage); font-weight:700; font-size:11px; padding:2px 8px; border-radius:999px; }
+    @media (max-width:760px) { .cover, .product-row { grid-template-columns:1fr; } .terms-grid { grid-template-columns:1fr 1fr; } }
+    @media print {
+      .toolbar { display:none !important; }
+      .page { padding:10px; }
+      body { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>NuzzleDen</strong> &middot; 2026&ndash;2027 Wholesale Line Sheet (<span id="lsCount">47</span> Curated Boutique Collections)</div>
+    <div style="display:flex;gap:8px;">
+      <a class="sec" href="index.html?mode=wholesale">&larr; Back to Trade Portal</a>
+      <button onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="cover">
+      <div>
+        <div style="font-size:11.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);">B2B Trade Catalog &middot; 2026&ndash;2027 Edition</div>
+        <h1>NuzzleDen Pet Home Studio</h1>
+        <p style="font-size:14px;color:var(--muted);margin:0 0 14px;">Architectural corduroy cuddlers, scratch-proof vegan leather dog sofas, viral cat caves, and woven rattan cooling mats &mdash; vacuum-compressed at factory level for 58%&ndash;62% boutique retail margins.</p>
+        <div style="font-size:13px;"><strong>Trade Desk:</strong> <span id="lsEmail">wholesale@nuzzleden.com</span> &middot; <strong>Buyer Sample Box:</strong> $99 (5 Hero Beds Air DDP)</div>
+      </div>
+      <img src="assets/brand/hero_studio.jpg" alt="NuzzleDen Hero Collection" />
+    </div>
+
+    <div class="terms-grid">
+      <div class="term-box"><strong>58%&ndash;62% Margin</strong><span>Wholesale DDP set ~40% of MSRP &mdash; beats standard 50% keystone.</span></div>
+      <div class="term-box"><strong>1-Carton MOQ</strong><span>6&ndash;50 pcs/ctn depending on size. Mix any styles freely.</span></div>
+      <div class="term-box"><strong>Volume Rebates</strong><span>3&ndash;9 ctns: 8% Off &middot; 10+ ctns: 15% Off + Free Custom Woven Tags.</span></div>
+      <div class="term-box"><strong>DDP Door-to-Door</strong><span>Sea DDP (20&ndash;28d) or Express Air DDP (7&ndash;10d). Zero customs hassle.</span></div>
+    </div>
+
+    <div id="linesheetList"></div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data/catalog.js"></script>
+  <script>
+    const cfg = window.NUZZLEDEN_CONFIG;
+    document.getElementById("lsEmail").textContent = cfg.contactEmail;
+    const fams = window.NUZZLEDEN_CATALOG.families.filter(f => f.tier <= 2);
+    const root = document.getElementById("linesheetList");
+    root.innerHTML = fams.map(f => {
+      // Summarize by size (dedupe across colors since all colors share exact carton & price specs)
+      const bySize = {};
+      f.variants.forEach(v => { if (!bySize[v.size_code]) bySize[v.size_code] = v; });
+      const rows = Object.values(bySize).map(v => `
+        <tr>
+          <td><strong>${v.size_code}</strong></td>
+          <td>${v.dims_display}</td>
+          <td>${v.carton_qty} pcs (${v.carton_cbm} CBM)</td>
+          <td>$${v.ws_fob_usd.toFixed(2)}</td>
+          <td><strong style="color:var(--sage);">$${v.ws_ddp_usd.toFixed(2)}</strong></td>
+          <td>$${v.price_usd.toFixed(0)}</td>
+          <td><span class="pill">${Math.round(v.retailer_margin_pct)}%</span></td>
+        </tr>`).join("");
+      return `
+        <article class="product-row">
+          <img src="${f.primary_image}" alt="${f.title}" />
+          <div>
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);font-weight:700;">${f.id} &middot; ${f.collection} &middot; ${f.category}</div>
+            <h2>${f.title}</h2>
+            <div class="meta">${f.subtitle} &middot; <strong>Colors (${f.colors.length}):</strong> ${f.colors.map(c => c.color_en).join(", ")}</div>
+            <table>
+              <thead>
+                <tr><th>Size</th><th>Dimensions</th><th>Carton Pack</th><th>FOB China</th><th>Sea DDP (Door)</th><th>MSRP</th><th>Margin</th></tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </article>`;
+    }).join("");
+  </script>
+</body>
+</html>

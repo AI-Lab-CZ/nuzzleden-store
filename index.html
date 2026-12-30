@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NuzzleDen — Design-Led Pet Beds, Cat Caves &amp; Boutique Wholesale</title>
+  <meta name="description" content="Architectural pet beds, scratch-proof vegan leather dog sofas, sculptural corduroy cuddlers, and vacuum-packed boutique wholesale shipped worldwide DDP." />
+  <meta property="og:title" content="NuzzleDen — Soft Architecture for Modern Pets" />
+  <meta property="og:description" content="Design-led pet beds &amp; boutique wholesale. 58%–62% retail margins, low 1-carton MOQ, vacuum-packed worldwide DDP shipping." />
+  <meta property="og:image" content="assets/brand/hero_studio.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar">
+    <strong>Free Worldwide Tracked Shipping</strong> on orders over $65 &middot; Save 20% when bundling any bed + calming pillow
+    <a id="switchWholesaleTop">Pet Boutique or Cat Cafe? Access 60%-Margin Wholesale &rarr;</a>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-logo" id="brandHomeBtn" title="Back to top">
+        <span class="brand-wordmark">NuzzleDen</span>
+        <span class="brand-tag">Pet Home Studio</span>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="Storefront Mode">
+        <button class="mode-btn active" data-mode="retail" role="tab" aria-selected="true">Shop Retail</button>
+        <button class="mode-btn" data-mode="wholesale" role="tab" aria-selected="false">Wholesale / Trade</button>
+      </div>
+
+      <div class="header-actions">
+        <select id="currencySelect" class="select-pill" aria-label="Currency">
+          <option value="USD">USD $</option>
+          <option value="GBP">GBP &pound;</option>
+          <option value="EUR">EUR &euro;</option>
+          <option value="AUD">AUD A$</option>
+          <option value="CAD">CAD C$</option>
+        </select>
+        <button id="unitToggle" class="select-pill" title="Toggle imperial / metric units">in / lbs</button>
+        <button id="openBagBtn" class="icon-btn">
+          <span id="bagBtnLabel">Bag</span>
+          <span class="badge-count" id="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== RETAIL HERO ==================== -->
+    <section class="hero" id="retailHeroSection">
+      <div class="container">
+        <div class="hero-card">
+          <img class="hero-bg" src="assets/brand/hero_studio.jpg" alt="NuzzleDen Scandinavian minimalist living room with ginger cat in ribbed corduroy donut bed and cognac vegan leather pet sofa" />
+          <div class="hero-scrim"></div>
+          <div class="hero-content">
+            <div class="eyebrow">Design-Led Pet Sleep Studio</div>
+            <h1>Soft architecture your pets refuse to leave.</h1>
+            <p>Sculptural wide-wale corduroy cuddlers, wipe-clean vegan leather sofas, whimsical cat dens, and breathable summer cooling mats &mdash; vacuum-packed direct to your door across the US, UK, EU, Canada &amp; Australia.</p>
+            <div class="hero-ctas">
+              <a href="#catalogSection" class="btn btn-accent">Shop Bestsellers</a>
+              <button class="btn btn-soft" id="heroJumpWholesale">Wholesale for Pet Boutiques</button>
+            </div>
+            <div class="hero-trust">
+              <span>&#10003; All Duties &amp; Taxes Included (DDP)</span>
+              <span>&#10003; Vacuum-Packed &middot; Full Loft in 24h</span>
+              <span>&#10003; Machine-Washable &amp; Wipe-Clean</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WHOLESALE HERO ==================== -->
+    <section class="hero hidden" id="wholesaleHeroSection">
+      <div class="container">
+        <div class="ws-hero-card">
+          <div>
+            <div class="eyebrow">B2B Trade Portal &middot; Direct Factory Studio</div>
+            <h1 style="font-family:var(--font-serif);font-size:clamp(30px,4.2vw,46px);line-height:1.1;margin:0 0 14px;">Boutique pet beds engineered for 60% retail margins.</h1>
+            <p style="color:rgba(246,244,239,0.88);margin:0 0 24px;font-size:15.5px;">Built for independent pet boutiques, cat cafes, groomers, and multi-store buyers across the US, UK, EU, Australia &amp; Canada. Every plush bed ships vacuum-compressed to cut freight volume up to 75%, with transparent Door-to-Door Sea DDP or FOB pricing.</p>
+            <div class="hero-ctas">
+              <button class="btn btn-accent" id="addSampleBoxBtn">Order $99 Buyer Sample Box (5 Hero Beds)</button>
+              <a href="wholesale-linesheet.html" target="_blank" class="btn btn-soft">Open Printable Line Sheet (PDF)</a>
+            </div>
+          </div>
+          <div class="ws-kpi-grid">
+            <div class="ws-kpi">
+              <div class="ws-kpi-val">58%&ndash;62%</div>
+              <div class="ws-kpi-label">Guaranteed retailer margin vs. MSRP (beats standard 50% keystone)</div>
+            </div>
+            <div class="ws-kpi">
+              <div class="ws-kpi-val">1 Carton</div>
+              <div class="ws-kpi-label">Low opening MOQ per SKU (6&ndash;50 pcs/ctn) &middot; Mix styles freely</div>
+            </div>
+            <div class="ws-kpi">
+              <div class="ws-kpi-val">-75% CBM</div>
+              <div class="ws-kpi-label">Factory vacuum-compression slashes sea &amp; air freight costs</div>
+            </div>
+            <div class="ws-kpi">
+              <div class="ws-kpi-val">367 SKUs</div>
+              <div class="ws-kpi-label">100% original IP-cleared designs &middot; Custom woven tags at 10+ ctns</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sample-strip">
+          <div>
+            <h3>Test Quality Risk-Free: Curated 5-Piece Buyer Sample Box &mdash; $99 Air DDP</h3>
+            <p>Includes 1&times; Solis Ribbed Corduroy Bed (S), 1&times; Saddle Vegan Leather Bed (S), 1&times; Harvest Pumpkin Cat Cave (S), 1&times; Solana Woven Rattan Cooling Bed (S), and 1&times; DreamCloud U-Pillow. Delivered in 7&ndash;10 days, duties paid &mdash; <strong>$99 credited 100% toward your first 3-carton wholesale order.</strong></p>
+          </div>
+          <button class="btn btn-sage" id="addSampleBoxBtn2">Add Sample Box to Quote</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CURATED COLLECTIONS ==================== -->
+    <section class="section" style="padding-top:16px;" id="collectionsSection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Shop by Aesthetic</h2>
+            <p class="section-sub">Curated silhouettes spanning Scandinavian minimalism, whimsical cat dens, and breathable summer cooling.</p>
+          </div>
+        </div>
+        <div class="collections-grid">
+          <div class="collection-card" data-collection="Minimalist Studio">
+            <img src="assets/products/XY284.jpg" alt="Minimalist Studio Ribbed &amp; Vegan Leather Beds" />
+            <div class="collection-overlay">
+              <span>Interior-Grade Neutrals</span>
+              <h3>Minimalist Studio</h3>
+            </div>
+          </div>
+          <div class="collection-card" data-collection="Viral Whimsical Dens">
+            <img src="assets/products/XY090.jpg" alt="Whimsical Pumpkin, Apple &amp; Cactus Cat Caves" />
+            <div class="collection-overlay">
+              <span>Social Media Favorites</span>
+              <h3>Whimsical Cat Dens</h3>
+            </div>
+          </div>
+          <div class="collection-card" data-collection="Summer & Outdoor">
+            <img src="assets/products/XY362.jpg" alt="Summer Rattan Cooling Mats &amp; Elevated Pet Cots" />
+            <div class="collection-overlay">
+              <span>Cool-Touch &amp; Elevated</span>
+              <h3>Summer &amp; Outdoor</h3>
+            </div>
+          </div>
+          <div class="collection-card" data-collection="Coquette Ribbon Edit">
+            <img src="assets/products/XY138.jpg" alt="Coquette Ribbon &amp; Gingham Boutique Beds" />
+            <div class="collection-overlay">
+              <span>Pastel Gift Edit</span>
+              <h3>Coquette Ribbon</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WHOLESALE VOLUME TIERS (B2B ONLY) ==================== -->
+    <section class="section hidden" style="padding-top:10px;padding-bottom:10px;" id="wholesaleTiersSection">
+      <div class="container">
+        <div class="tier-grid">
+          <div class="tier-card">
+            <div class="tier-tag">Tier 1 &middot; Trial Order</div>
+            <h4>1&ndash;2 Cartons &middot; Standard Rate</h4>
+            <p>Perfect for single-store boutiques testing top sellers. Ships Sea DDP (20&ndash;28d) or Air DDP (7&ndash;10d) with zero customs paperwork.</p>
+          </div>
+          <div class="tier-card featured">
+            <div class="tier-tag">Tier 2 &middot; Most Popular</div>
+            <h4>3&ndash;9 Cartons &middot; Extra 8% Off</h4>
+            <p>Automatic 8% volume discount across mixed SKUs + free digital product photography pack &amp; $99 Sample Box credit applied.</p>
+          </div>
+          <div class="tier-card">
+            <div class="tier-tag">Tier 3 &middot; Private Label</div>
+            <h4>10+ Cartons &middot; Extra 15% Off</h4>
+            <p>15% tiered rebate + complimentary custom woven brand label &amp; hangtag sewing for multi-store retailers and private-label brands.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN PRODUCT CATALOG ==================== -->
+    <section class="section" id="catalogSection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="catalogHeading">Signature Collection</h2>
+            <p class="section-sub" id="catalogSub">Showing 47 curated boutique &amp; viral favorites &mdash; or browse all 55 designs (367 SKUs).</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <div class="mode-switch hidden" id="incotermSwitch">
+              <button class="mode-btn active" data-incoterm="ddp">Sea DDP (Delivered)</button>
+              <button class="mode-btn" data-incoterm="fob">FOB China Port</button>
+            </div>
+            <div class="mode-switch" id="tierScopeSwitch">
+              <button class="mode-btn active" data-scope="curated">Curated Edit (47)</button>
+              <button class="mode-btn" data-scope="all">Full Catalog (55)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="filter-pills" id="categoryPills">
+            <button class="pill active" data-cat="All">All Styles</button>
+            <button class="pill" data-cat="Luxury Sofas">Luxury Sofas</button>
+            <button class="pill" data-cat="Plush & Donut Beds">Plush &amp; Donut</button>
+            <button class="pill" data-cat="Cat Caves & Dens">Cat Caves</button>
+            <button class="pill" data-cat="Cooling & Elevated Cots">Cooling &amp; Cots</button>
+            <button class="pill" data-cat="Coquette & Boutique">Coquette Edit</button>
+            <button class="pill" data-cat="Pillows & Toys">Pillows &amp; Toys</button>
+          </div>
+          <div class="toolbar-controls">
+            <input type="search" id="searchInput" class="search-input" placeholder="Search corduroy, leather, cooling..." />
+            <select id="sortSelect" class="select-pill" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="lightweight">Ultra-Light Air Ship</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="activeFilterNotice" class="hidden" style="margin-bottom:16px;font-size:13.5px;color:var(--ink-muted);"></div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VACUUM UNBOXING STORY ==================== -->
+    <section class="section" style="background:var(--surface-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);" id="unboxingSection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">How Vacuum-Packed Shipping Works</h2>
+            <p class="section-sub">Smart flat-pack compression lowers carbon footprint and international freight costs by up to 75% without sacrificing plushness.</p>
+          </div>
+        </div>
+        <div class="info-grid-3">
+          <div class="info-card">
+            <div class="step-num">1</div>
+            <h3>Arrives Clean &amp; Compact</h3>
+            <p>Each plush bed is sealed at our studio in a moisture-proof vacuum sleeve, keeping fabric spotless in transit and cutting bulky shipping fees.</p>
+          </div>
+          <div class="info-card">
+            <div class="step-num">2</div>
+            <h3>Unseal &amp; Give a Quick Fluff</h3>
+            <p>Snip open the outer pouch, gently pat the bolsters along the seams, and watch the high-loft virgin PP cotton spring instantly to life.</p>
+          </div>
+          <div class="info-card">
+            <div class="step-num">3</div>
+            <h3>Full Cloud Loft in 24 Hours</h3>
+            <p>Within 24&ndash;48 hours of airflow, every bolster expands to full architectural thickness &mdash; ready for years of deep curling and chin-resting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BREED SIZING GUIDE ==================== -->
+    <section class="section" id="sizeGuideSection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Pet Sizing Guide</h2>
+            <p class="section-sub">When in doubt between two sizes, size up for sprawlers and side-sleepers.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Size</th>
+                <th>Typical Outer Width</th>
+                <th>Recommended Pet Weight</th>
+                <th>Example Breeds</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>S (Small)</strong></td>
+                <td>15.7&quot;&ndash;17.7&quot; (40&ndash;45 cm)</td>
+                <td>Up to 8 lbs (3.5 kg)</td>
+                <td>Kittens, Small Cats, Chihuahua, Toy Poodle, Yorkie</td>
+              </tr>
+              <tr>
+                <td><strong>M (Medium)</strong></td>
+                <td>19.7&quot;&ndash;21.6&quot; (50&ndash;55 cm)</td>
+                <td>8&ndash;18 lbs (3.5&ndash;8 kg)</td>
+                <td>Adult Cats, Pomeranian, Maltese, Miniature Dachshund, Shih Tzu</td>
+              </tr>
+              <tr>
+                <td><strong>L (Large)</strong></td>
+                <td>23.6&quot;&ndash;25.6&quot; (60&ndash;65 cm)</td>
+                <td>18&ndash;30 lbs (8&ndash;14 kg)</td>
+                <td>Maine Coon, Ragdoll, Pug, Bichon Frise, Cavalier, French Bulldog</td>
+              </tr>
+              <tr>
+                <td><strong>XL (Extra Large)</strong></td>
+                <td>27.5&quot;&ndash;35.4&quot; (70&ndash;90 cm)</td>
+                <td>30&ndash;55 lbs (14&ndash;25 kg)</td>
+                <td>Corgi, Shiba Inu, Beagle, Cocker Spaniel, Multi-Cat Lounging</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section class="section" style="padding-top:16px;" id="faqSection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Shipping, Care &amp; Wholesale FAQ</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Are customs duties &amp; import taxes included for US, UK, EU, AU &amp; CA orders?</summary>
+            <p>Yes. Every retail order and Sea/Air DDP wholesale order ships Delivered Duty Paid (DDP). All customs clearance, tariffs, and import handling are pre-settled so neither you nor your customers ever face surprise delivery bills.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How fast is international delivery for Retail vs. B2B Wholesale?</summary>
+            <p>Retail tracked air parcels and B2B $99 Sample Boxes arrive in 7&ndash;12 business days worldwide. Bulk B2B wholesale cartons ship via Door-to-Door Sea DDP (20&ndash;28 days, lowest cost) or Express Air DDP (7&ndash;10 days for urgent seasonal restocks).</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are the vegan leather beds really cat-claw resistant?</summary>
+            <p>Yes. Our Atelier and Saddle collections use thickened scratch-resistant pebble PU leather specifically chosen for multi-cat homes and grooming salons. Fur does not stick and muddy paws wipe off with a damp cloth in seconds.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can pet boutiques order private-label hangtags or custom brand labels?</summary>
+            <p>Absolutely. Orders of 10+ mixed cartons include complimentary custom woven label or hangtag attachment. Request a Proforma Quote directly in Wholesale Mode to get started.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-wordmark" style="color:#fff;margin-bottom:10px;">NuzzleDen</div>
+          <p style="font-size:14px;color:rgba(233,226,216,0.75);max-width:340px;margin:0 0 14px;">Design-led pet beds, cat caves, and summer cooling solutions crafted for modern homes and independent pet boutiques worldwide.</p>
+          <div style="font-size:13px;color:#f3c8a6;" id="footerEmailDisplay">wholesale@nuzzleden.com</div>
+        </div>
+        <div>
+          <h4>Collections</h4>
+          <ul>
+            <li><a href="#catalogSection" data-footer-col="Minimalist Studio">Minimalist Studio</a></li>
+            <li><a href="#catalogSection" data-footer-col="Viral Whimsical Dens">Whimsical Cat Dens</a></li>
+            <li><a href="#catalogSection" data-footer-col="Summer & Outdoor">Summer &amp; Cooling</a></li>
+            <li><a href="#catalogSection" data-footer-col="Coquette Ribbon Edit">Coquette Ribbon Edit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>B2B Wholesale</h4>
+          <ul>
+            <li><a href="?mode=wholesale">Wholesale Trade Portal</a></li>
+            <li><a href="wholesale-linesheet.html" target="_blank">Printable Line Sheet (PDF)</a></li>
+            <li><a href="#catalogSection" id="footerSampleLink">$99 Buyer Sample Box</a></li>
+            <li><a href="#faqSection">DDP Shipping &amp; Private Label</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="#sizeGuideSection">Breed Sizing Guide</a></li>
+            <li><a href="#unboxingSection">Vacuum Recovery Guide</a></li>
+            <li><a href="#faqSection">30-Day Comfort Guarantee</a></li>
+            <li><a href="#faqSection">Wash &amp; Care Instructions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 NuzzleDen Pet Home Studio. All rights reserved.</span>
+        <span>Worldwide DDP Fulfillment &middot; US &middot; UK &middot; EU &middot; AU &middot; CA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BACKDROP ==================== -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="closeProductModal" aria-label="Close">&times;</button>
+    <div class="modal-grid" id="productModalContent"></div>
+  </div>
+
+  <!-- ==================== CHECKOUT / RFQ SUBMIT MODAL ==================== -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" style="width:min(680px,calc(100vw - 28px));">
+    <button class="modal-close" id="closeCheckoutModal" aria-label="Close">&times;</button>
+    <div style="padding:28px;" id="checkoutModalContent"></div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER CART / QUOTE DRAWER ==================== -->
+  <aside class="drawer" id="bagDrawer" aria-label="Shopping Bag &amp; Wholesale Quote">
+    <div class="drawer-head">
+      <h3 id="drawerTitle">Your Bag</h3>
+      <button class="icon-btn" id="closeBagBtn" style="padding:5px 12px;">Close &times;</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="data/catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
