@@ -1,17 +1,16 @@
 // NuzzleDen Storefront Configuration
-// Plug in your live payment & lead-capture endpoints once accounts are active.
 window.NUZZLEDEN_CONFIG = {
   brandName: "NuzzleDen",
   tagline: "Soft Architecture for Modern Pets",
-  contactEmail: "wholesale@nuzzleden.com", // Replace with your active business email
-  supportEmail: "hello@nuzzleden.com",
-  whatsappNumber: "", // Optional: e.g. "8613800138000" (digits only) for 1-click B2B WhatsApp quote
-  // Optional: Formspree endpoint (https://formspree.io/f/xxxxxxx) to receive instant email leads & orders
+  contactEmail: "1143111477czg@gmail.com",
+  supportEmail: "1143111477czg@gmail.com",
+  whatsappNumber: "8619865298987", // +86 198 6529 8987 for instant 1-click B2B & retail WhatsApp
+  whatsappDisplay: "+86 198 6529 8987",
+  // Optional: Formspree endpoint (https://formspree.io/f/xxxxxxx) for silent backend webhook
   formspreeEndpoint: "",
-  // Optional: Stripe Payment Link URL for instant retail / sample-box card checkout
+  // Optional: Stripe Payment Link URL once connected
   stripeRetailCheckoutUrl: "",
   stripeSampleBoxUrl: "",
-  // Free shipping threshold in USD for DTC retail orders
   freeShippingThresholdUsd: 65,
   flatShippingUsd: 8.95,
   bundleDiscountPct: 20,

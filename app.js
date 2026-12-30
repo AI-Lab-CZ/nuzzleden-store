@@ -866,15 +866,23 @@
       );
       const targetEmail = isWs ? CFG.contactEmail : CFG.supportEmail;
 
+      const waText = encodeURIComponent(
+        `Hi NuzzleDen! [${refCode}] ${isWs ? "Wholesale Quote" : "Retail Order"}\nName: ${info.name}\nCompany: ${info.company || "Retail"}\nCountry: ${info.country}\nEmail: ${info.email}\n\n${itemsSummary}\n\nEstimated Total (${state.currency}): ${totalVal}`
+      );
+      const waBtnHtml = CFG.whatsappNumber
+        ? `<a href="https://wa.me/${CFG.whatsappNumber}?text=${waText}" target="_blank" rel="noopener" class="btn btn-sage" style="flex:1;">Send via WhatsApp (Fastest)</a>`
+        : "";
+
       box.innerHTML = `
         <div style="text-align:center;padding:8px 0 18px;">
           <div class="chip sage" style="margin-bottom:10px;">Reference #${refCode}</div>
           <h2 style="font-family:var(--font-serif);margin:0 0 8px;">${isWs ? "Proforma Quote Ready!" : "Order Reserved!"}</h2>
-          <p style="font-size:14px;color:var(--ink-muted);margin:0;">We have prepared your complete item breakdown (${totalVal}). Send directly to our studio desk or download your summary below.</p>
+          <p style="font-size:14px;color:var(--ink-muted);margin:0;">We have prepared your complete item breakdown (${totalVal}). Send directly via WhatsApp or email to confirm shipping &amp; invoice.</p>
         </div>
         <div class="spec-box" style="white-space:pre-wrap;font-family:monospace;font-size:12px;max-height:220px;overflow-y:auto;">${itemsSummary}\n\nTotal (${state.currency}): ${totalVal}</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-          <a href="mailto:${targetEmail}?subject=${mailSubject}&body=${mailBody}" class="btn btn-sage" style="flex:1;">Email to Studio Desk</a>
+          ${waBtnHtml}
+          <a href="mailto:${targetEmail}?subject=${mailSubject}&body=${mailBody}" class="btn btn-primary" style="flex:1;">Email to Studio Desk</a>
           <button class="btn btn-outline" id="printProformaBtn">Print / Save PDF</button>
           <button class="btn btn-soft" id="copySummaryBtn">Copy Summary</button>
         </div>
@@ -906,7 +914,14 @@
 
   // ==================== INIT EVENTS ====================
   function init() {
-    $("#footerEmailDisplay").textContent = CFG.contactEmail;
+    const emailEl = $("#footerEmailDisplay");
+    emailEl.textContent = CFG.contactEmail;
+    emailEl.href = `mailto:${CFG.contactEmail}`;
+    const waEl = $("#footerWhatsappLink");
+    if (waEl && CFG.whatsappNumber) {
+      waEl.href = `https://wa.me/${CFG.whatsappNumber}`;
+      waEl.textContent = `WhatsApp Trade Desk: ${CFG.whatsappDisplay || "+" + CFG.whatsappNumber} →`;
+    }
 
     // Mode toggle buttons
     $$(".mode-switch .mode-btn[data-mode]").forEach((btn) => {
