@@ -875,14 +875,14 @@
 
       box.innerHTML = `
         <div style="text-align:center;padding:8px 0 18px;">
-          <div class="chip sage" style="margin-bottom:10px;">Reference #${refCode}</div>
-          <h2 style="font-family:var(--font-serif);margin:0 0 8px;">${isWs ? "Proforma Quote Ready!" : "Order Reserved!"}</h2>
-          <p style="font-size:14px;color:var(--ink-muted);margin:0;">We have prepared your complete item breakdown (${totalVal}). Send directly via WhatsApp or email to confirm shipping &amp; invoice.</p>
+          <div class="chip sage" style="margin-bottom:10px;">Final Step &middot; Reference #${refCode}</div>
+          <h2 style="font-family:var(--font-serif);margin:0 0 8px;">${isWs ? "Send Your Proforma Quote" : "1 Tap to Confirm &amp; Receive Payment Link"}</h2>
+          <p style="font-size:14px;color:var(--ink-muted);margin:0;">Your itemized summary (${totalVal}) is ready below. <strong>Tap WhatsApp or Email below to send it to our studio desk</strong> &mdash; we will reply immediately with your secure PayPal invoice &amp; tracked DDP dispatch window.</p>
         </div>
         <div class="spec-box" style="white-space:pre-wrap;font-family:monospace;font-size:12px;max-height:220px;overflow-y:auto;">${itemsSummary}\n\nTotal (${state.currency}): ${totalVal}</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
           ${waBtnHtml}
-          <a href="mailto:${targetEmail}?subject=${mailSubject}&body=${mailBody}" class="btn btn-primary" style="flex:1;">Email to Studio Desk</a>
+          <a href="mailto:${targetEmail}?subject=${mailSubject}&body=${mailBody}" class="btn btn-primary" style="flex:1;">Send via Email (Studio Desk)</a>
           <button class="btn btn-outline" id="printProformaBtn">Print / Save PDF</button>
           <button class="btn btn-soft" id="copySummaryBtn">Copy Summary</button>
         </div>
@@ -916,7 +916,7 @@
   function init() {
     const emailEl = $("#footerEmailDisplay");
     emailEl.textContent = CFG.contactEmail;
-    emailEl.href = `mailto:${CFG.contactEmail}`;
+    emailEl.href = `mailto:${CFG.contactEmail}?subject=${encodeURIComponent("NuzzleDen Inquiry")}`;
     const waEl = $("#footerWhatsappLink");
     if (waEl && CFG.whatsappNumber) {
       waEl.href = `https://wa.me/${CFG.whatsappNumber}`;
