@@ -6,7 +6,8 @@ window.NUZZLEDEN_CONFIG = {
   supportEmail: "hello@nuzzleden.com",
   whatsappNumber: "8619865298987", // +86 198 6529 8987 for instant 1-click B2B & retail WhatsApp
   whatsappDisplay: "+86 198 6529 8987",
-  // Optional: Formspree endpoint (https://formspree.io/f/xxxxxxx) for silent backend webhook
+  // Silent backend order-capture webhooks (zero server cost, notifies wholesale@nuzzleden.com instantly)
+  web3formsAccessKey: "58596a55-0f30-450b-9147-9d16be4c9d52",
   formspreeEndpoint: "",
   // Optional: Stripe Payment Link URL once connected
   stripeRetailCheckoutUrl: "",

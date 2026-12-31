@@ -847,14 +847,39 @@
 
       const totalVal = isWs ? fmtMoney(calcWsTotals().grandTotal, 2) : fmtMoney(calcRetailTotals().total, 2);
 
-      // Optional live webhook via Formspree when user adds endpoint in config.js
-      if (CFG.formspreeEndpoint) {
+      // Silent backend order capture (Web3Forms or Formspree) so no storefront order is ever lost
+      let capturedSilently = false;
+      if (CFG.web3formsAccessKey) {
         try {
-          await fetch(CFG.formspreeEndpoint, {
+          const wRes = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: CFG.web3formsAccessKey,
+              subject: `[${refCode}] NuzzleDen ${isWs ? "Wholesale Quote" : "Retail Order"} (${totalVal}) - ${info.company || info.name}`,
+              from_name: "NuzzleDen Storefront",
+              replyto: info.email,
+              refCode,
+              mode: state.mode,
+              currency: state.currency,
+              totalVal,
+              ...info,
+              itemsSummary,
+            }),
+          });
+          if (wRes.ok) capturedSilently = true;
+        } catch (err) {
+          console.warn("Web3Forms submit skipped:", err);
+        }
+      }
+      if (!capturedSilently && CFG.formspreeEndpoint) {
+        try {
+          const fRes = await fetch(CFG.formspreeEndpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify({ refCode, mode: state.mode, totalVal, ...info, itemsSummary }),
           });
+          if (fRes.ok) capturedSilently = true;
         } catch (err) {
           console.warn("Formspree submit skipped:", err);
         }
@@ -873,11 +898,21 @@
         ? `<a href="https://wa.me/${CFG.whatsappNumber}?text=${waText}" target="_blank" rel="noopener" class="btn btn-sage" style="flex:1;">Send via WhatsApp (Fastest)</a>`
         : "";
 
+      const confirmBadge = capturedSilently
+        ? `Received &middot; Reference #${refCode}`
+        : `Final Step &middot; Reference #${refCode}`;
+      const confirmTitle = capturedSilently
+        ? (isWs ? "Proforma Quote Received!" : "Order Request Received!")
+        : (isWs ? "Send Your Proforma Quote" : "1 Tap to Confirm &amp; Receive Payment Link");
+      const confirmCopy = capturedSilently
+        ? `We have received your ${isWs ? "wholesale quote request" : "order details"} (${totalVal}) and will email your secure PayPal invoice &amp; DDP tracking window to <strong>${info.email}</strong> shortly. For instant reply, tap WhatsApp below:`
+        : `Your itemized summary (${totalVal}) is ready below. <strong>Tap WhatsApp or Email below to send it to our studio desk</strong> &mdash; we will reply immediately with your secure PayPal invoice &amp; tracked DDP dispatch window.`;
+
       box.innerHTML = `
         <div style="text-align:center;padding:8px 0 18px;">
-          <div class="chip sage" style="margin-bottom:10px;">Final Step &middot; Reference #${refCode}</div>
-          <h2 style="font-family:var(--font-serif);margin:0 0 8px;">${isWs ? "Send Your Proforma Quote" : "1 Tap to Confirm &amp; Receive Payment Link"}</h2>
-          <p style="font-size:14px;color:var(--ink-muted);margin:0;">Your itemized summary (${totalVal}) is ready below. <strong>Tap WhatsApp or Email below to send it to our studio desk</strong> &mdash; we will reply immediately with your secure PayPal invoice &amp; tracked DDP dispatch window.</p>
+          <div class="chip sage" style="margin-bottom:10px;">${confirmBadge}</div>
+          <h2 style="font-family:var(--font-serif);margin:0 0 8px;">${confirmTitle}</h2>
+          <p style="font-size:14px;color:var(--ink-muted);margin:0;">${confirmCopy}</p>
         </div>
         <div class="spec-box" style="white-space:pre-wrap;font-family:monospace;font-size:12px;max-height:220px;overflow-y:auto;">${itemsSummary}\n\nTotal (${state.currency}): ${totalVal}</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
