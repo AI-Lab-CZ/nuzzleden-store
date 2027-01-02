@@ -1050,6 +1050,28 @@
 
     // Initial render
     setMode(state.mode);
+
+    // Deep-link support for viral video pinned comments: ?item=ND-004 or ?sku=XY182
+    const params = new URLSearchParams(window.location.search);
+    const deepItem = (params.get("item") || "").trim().toUpperCase();
+    const deepSku = (params.get("sku") || "").trim().toUpperCase();
+    if (deepItem || deepSku) {
+      let targetFamily = deepItem ? FAMILIES.find((f) => f.id.toUpperCase() === deepItem) : null;
+      let targetColor = params.get("color") || null;
+      if (!targetFamily && deepSku) {
+        for (const f of FAMILIES) {
+          const matchedVar = f.variants.find((v) => String(v.sku || "").toUpperCase() === deepSku);
+          if (matchedVar) {
+            targetFamily = f;
+            targetColor = targetColor || matchedVar.color_en;
+            break;
+          }
+        }
+      }
+      if (targetFamily) {
+        openProductModal(targetFamily.id, targetColor);
+      }
+    }
   }
 
   init();
